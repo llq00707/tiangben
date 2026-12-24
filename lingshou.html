@@ -170,10 +170,9 @@ BTN.addEventListener('click', async () => {
   }
 
   var submitId = 'TB-' + ('0' + (new Date().getMonth() + 1)).slice(-2) + ('0' + new Date().getDate()).slice(-2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-  // 编号搭车写入已有字段“诊断描述”末尾，不新增键名，防止后端写飞书表报 FieldNameNotFound / MultiSelectFieldConvFail
-  var tagStr = '［编号:' + submitId + '］';
-  var rawDesc = typeof data['诊断描述'] === 'string' ? data['诊断描述'].trim() : '';
-  data['诊断描述'] = rawDesc ? (rawDesc + ' ' + tagStr) : tagStr;
+  // 编号附在“门店名称”末尾，确保飞书群机器人通知（播报门店名称行）直接可见；不新增键名，诊断描述保持原文干净
+  var cleanStore = (data['门店名称'] || '').replace(/\s*\[[A-Za-z0-9-]*TB-[A-Za-z0-9-]*\]\s*$/i, '').trim();
+  data['门店名称'] = cleanStore + ' [' + submitId + ']';
 
   BTN.disabled = true; BTN.textContent = '提交中...';
   try {
