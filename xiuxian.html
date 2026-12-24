@@ -28,20 +28,24 @@ textarea.txt{min-height:72px;resize:vertical}
 .status.err{display:block;background:#fff5f5;color:#822727;border:1px solid #fed7d7}
 .footer{text-align:center;color:#9ca3af;font-size:12px;margin-top:24px}
 .q[data-required] .q-title { }
-.opt input:checked + * { color: inherit }
 .status.ok b { font-weight: 700 }
+.brief-card { background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:18px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.04);font-size:13px;line-height:1.7 }
+.brief-row { display:flex;gap:12px;flex-wrap:wrap;margin-top:10px }
+.brief-col { flex:1;min-width:240px;padding:12px;border-radius:8px;background:#f7fafc }
+.brief-col b { display:block;margin-bottom:4px;font-size:14px }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
-    <h1>门店营销服务需求问卷（休闲娱乐）</h1>
-    <p>25题精简版 · 20道点选+4个短填空 · 约3分钟 · 带 <span style="color:#fed7d7">*</span> 为必填</p>
+    <h1>门店经营摸底问卷（休闲娱乐）</h1>
+    <p>22题精简版 · 18道点选+4个填空 · 约2–3分钟 · 21项必填（困境描述选填）</p>
   </div>
-  <form id="form"><div class="q" data-required="1"><div class="q-title"><span class="q-num">1</span>门店/公司名称<span class="req">*</span></div><input type="text" class="txt" data-key="门店名称" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">2</span>所在城市<span class="req">*</span></div><input type="text" class="txt" data-key="所在城市" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">3</span>娱乐类型<span class="req">*</span></div><label class="opt"><input type="checkbox" name="q3" value="KTV/练歌房" data-key="门店类型" data-type="multi">KTV/练歌房</label><label class="opt"><input type="checkbox" name="q3" value="桌游/剧本杀" data-key="门店类型" data-type="multi">桌游/剧本杀</label><label class="opt"><input type="checkbox" name="q3" value="密室逃脱" data-key="门店类型" data-type="multi">密室逃脱</label><label class="opt"><input type="checkbox" name="q3" value="影院/私人影院" data-key="门店类型" data-type="multi">影院/私人影院</label><label class="opt"><input type="checkbox" name="q3" value="电玩/VR" data-key="门店类型" data-type="multi">电玩/VR</label><label class="opt"><input type="checkbox" name="q3" value="酒吧/清吧" data-key="门店类型" data-type="multi">酒吧/清吧</label><label class="opt"><input type="checkbox" name="q3" value="轰趴/团建" data-key="门店类型" data-type="multi">轰趴/团建</label><label class="opt"><input type="checkbox" name="q3" value="运动场馆（篮球/羽毛球/网球）" data-key="门店类型" data-type="multi">运动场馆（篮球/羽毛球/网球）</label><label class="opt"><input type="checkbox" name="q3" value="其他" data-key="门店类型" data-type="multi">其他</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">4</span>您觉得店目前处于哪个阶段？<span class="req">*</span></div><label class="opt"><input type="radio" name="q4" value="刚起步还在摸索" data-key="经营阶段" data-type="single">刚起步还在摸索</label><label class="opt"><input type="radio" name="q4" value="在增长但还不够快" data-key="经营阶段" data-type="single">在增长但还不够快</label><label class="opt"><input type="radio" name="q4" value="遇到瓶颈增长慢了" data-key="经营阶段" data-type="single">遇到瓶颈增长慢了</label><label class="opt"><input type="radio" name="q4" value="最近在下滑比较焦虑" data-key="经营阶段" data-type="single">最近在下滑比较焦虑</label><label class="opt"><input type="radio" name="q4" value="已经比较稳定了" data-key="经营阶段" data-type="single">已经比较稳定了</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">5</span>团队规模<span class="req">*</span></div><label class="opt"><input type="radio" name="q5" value="1-5人" data-key="团队规模" data-type="single">1-5人</label><label class="opt"><input type="radio" name="q5" value="6-20人" data-key="团队规模" data-type="single">6-20人</label><label class="opt"><input type="radio" name="q5" value="20-50人" data-key="团队规模" data-type="single">20-50人</label><label class="opt"><input type="radio" name="q5" value="50人以上" data-key="团队规模" data-type="single">50人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">6</span>月均营业额<span class="req">*</span></div><label class="opt"><input type="radio" name="q6" value="&lt;5万" data-key="月均营业额" data-type="single">&lt;5万</label><label class="opt"><input type="radio" name="q6" value="5-20万" data-key="月均营业额" data-type="single">5-20万</label><label class="opt"><input type="radio" name="q6" value="20-50万" data-key="月均营业额" data-type="single">20-50万</label><label class="opt"><input type="radio" name="q6" value="50万以上" data-key="月均营业额" data-type="single">50万以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">7</span>核心产品/服务的直接成本（食材/进货/耗材）大概占售价几成？<span class="req">*</span></div><label class="opt"><input type="radio" name="q7" value="30%以下" data-key="成本占比" data-type="single">30%以下</label><label class="opt"><input type="radio" name="q7" value="30-50%" data-key="成本占比" data-type="single">30-50%</label><label class="opt"><input type="radio" name="q7" value="50%以上" data-key="成本占比" data-type="single">50%以上</label><label class="opt"><input type="radio" name="q7" value="不清楚" data-key="成本占比" data-type="single">不清楚</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">8</span>日均到店人数<span class="req">*</span></div><label class="opt"><input type="radio" name="q8" value="30人以下" data-key="日均到店" data-type="single">30人以下</label><label class="opt"><input type="radio" name="q8" value="30-100人" data-key="日均到店" data-type="single">30-100人</label><label class="opt"><input type="radio" name="q8" value="100-300人" data-key="日均到店" data-type="single">100-300人</label><label class="opt"><input type="radio" name="q8" value="300人以上" data-key="日均到店" data-type="single">300人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">9</span>到店的客人里，大概有多少消费了？<span class="req">*</span></div><label class="opt"><input type="radio" name="q9" value="10%以下" data-key="到店转化率" data-type="single">不到一成（10%以下）</label><label class="opt"><input type="radio" name="q9" value="10%-20%" data-key="到店转化率" data-type="single">一两成（10%-20%）</label><label class="opt"><input type="radio" name="q9" value="20%-30%" data-key="到店转化率" data-type="single">两三成（20%-30%）</label><label class="opt"><input type="radio" name="q9" value="30%-50%" data-key="到店转化率" data-type="single">三四成（30%-50%）</label><label class="opt"><input type="radio" name="q9" value="50%以上" data-key="到店转化率" data-type="single">一半以上（50%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">10</span>客人平均每人消费多少？<span class="req">*</span></div><label class="opt"><input type="radio" name="q10" value="30元以下" data-key="客单价" data-type="single">30元以下</label><label class="opt"><input type="radio" name="q10" value="30-50元" data-key="客单价" data-type="single">30-50元</label><label class="opt"><input type="radio" name="q10" value="50-100元" data-key="客单价" data-type="single">50-100元</label><label class="opt"><input type="radio" name="q10" value="100-200元" data-key="客单价" data-type="single">100-200元</label><label class="opt"><input type="radio" name="q10" value="200元以上" data-key="客单价" data-type="single">200元以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">11</span>您店最拿手/最想主推的产品或服务是什么？大概多少钱？和同行比最大的不同是什么？<span class="req">*</span></div><input type="text" class="txt" data-key="主力产品" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">12</span>上个月来过的客人，这个月又来了的大概占几成？<span class="req">*</span></div><label class="opt"><input type="radio" name="q12" value="5%以下" data-key="复购率" data-type="single">几乎没有（5%以下）</label><label class="opt"><input type="radio" name="q12" value="5%-15%" data-key="复购率" data-type="single">较低（5%-15%）</label><label class="opt"><input type="radio" name="q12" value="15%-30%" data-key="复购率" data-type="single">一般（15%-30%）</label><label class="opt"><input type="radio" name="q12" value="30%-50%" data-key="复购率" data-type="single">较高（30%-50%）</label><label class="opt"><input type="radio" name="q12" value="50%以上" data-key="复购率" data-type="single">很好（50%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">13</span>上个月成交的客人里，大概有多少介绍了新客人来？<span class="req">*</span></div><label class="opt"><input type="radio" name="q13" value="5%以下" data-key="转介绍率" data-type="single">几乎没有（5%以下）</label><label class="opt"><input type="radio" name="q13" value="5%-10%" data-key="转介绍率" data-type="single">偶尔有（5%-10%）</label><label class="opt"><input type="radio" name="q13" value="10%-30%" data-key="转介绍率" data-type="single">比较常见（10%-30%）</label><label class="opt"><input type="radio" name="q13" value="30%以上" data-key="转介绍率" data-type="single">口碑很强（30%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">14</span>现有会员/老客户数（微信里能联系上的老客也算）<span class="req">*</span></div><label class="opt"><input type="radio" name="q14" value="没有" data-key="会员基数" data-type="single">没有</label><label class="opt"><input type="radio" name="q14" value="500人以下" data-key="会员基数" data-type="single">500人以下</label><label class="opt"><input type="radio" name="q14" value="500-2000人" data-key="会员基数" data-type="single">500-2000人</label><label class="opt"><input type="radio" name="q14" value="2000人以上" data-key="会员基数" data-type="single">2000人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">15</span>主要获客渠道<span class="req">*</span></div><label class="opt"><input type="checkbox" name="q15" value="美团/大众点评" data-key="主要获客渠道" data-type="multi">美团/大众点评</label><label class="opt"><input type="checkbox" name="q15" value="抖音/小红书" data-key="主要获客渠道" data-type="multi">抖音/小红书</label><label class="opt"><input type="checkbox" name="q15" value="朋友圈/社群" data-key="主要获客渠道" data-type="multi">朋友圈/社群</label><label class="opt"><input type="checkbox" name="q15" value="老客介绍" data-key="主要获客渠道" data-type="multi">老客介绍</label><label class="opt"><input type="checkbox" name="q15" value="团建/企业合作" data-key="主要获客渠道" data-type="multi">团建/企业合作</label><label class="opt"><input type="checkbox" name="q15" value="学校/商圈引流" data-key="主要获客渠道" data-type="multi">学校/商圈引流</label><label class="opt"><input type="checkbox" name="q15" value="电话/地推" data-key="主要获客渠道" data-type="multi">电话/地推</label><label class="opt"><input type="checkbox" name="q15" value="其他" data-key="主要获客渠道" data-type="multi">其他</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">16</span>月营销预算<span class="req">*</span></div><label class="opt"><input type="radio" name="q16" value="基本没花" data-key="营销预算" data-type="single">基本没花</label><label class="opt"><input type="radio" name="q16" value="3000以下" data-key="营销预算" data-type="single">3000以下</label><label class="opt"><input type="radio" name="q16" value="3000-10000" data-key="营销预算" data-type="single">3000-10000</label><label class="opt"><input type="radio" name="q16" value="10000-30000" data-key="营销预算" data-type="single">10000-30000</label><label class="opt"><input type="radio" name="q16" value="30000以上" data-key="营销预算" data-type="single">30000以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">17</span>最想解决的问题 <span style="color:#9ca3af;font-weight:400;font-size:12px">(最多选 2 项)</span><span class="req">*</span></div><label class="opt"><input type="checkbox" name="q17" value="工作日上座率低" data-key="核心痛点" data-type="multi">工作日上座率低</label><label class="opt"><input type="checkbox" name="q17" value="新客获客难/成本高" data-key="核心痛点" data-type="multi">新客获客难/成本高</label><label class="opt"><input type="checkbox" name="q17" value="客单价低/附加消费少" data-key="核心痛点" data-type="multi">客单价低/附加消费少</label><label class="opt"><input type="checkbox" name="q17" value="复购率低/老客不来" data-key="核心痛点" data-type="multi">复购率低/老客不来</label><label class="opt"><input type="checkbox" name="q17" value="团建/包场订单少" data-key="核心痛点" data-type="multi">团建/包场订单少</label><label class="opt"><input type="checkbox" name="q17" value="品牌认知弱/同质化" data-key="核心痛点" data-type="multi">品牌认知弱/同质化</label><label class="opt"><input type="checkbox" name="q17" value="团队效率低（员工不好管/流动大）" data-key="核心痛点" data-type="multi">团队效率低（员工不好管/流动大）</label><label class="opt"><input type="checkbox" name="q17" value="客户体验差（差评多/投诉多）" data-key="核心痛点" data-type="multi">客户体验差（差评多/投诉多）</label><label class="opt"><input type="checkbox" name="q17" value="数据缺失（不知道问题出在哪）" data-key="核心痛点" data-type="multi">数据缺失（不知道问题出在哪）</label><label class="opt"><input type="checkbox" name="q17" value="其他" data-key="核心痛点" data-type="multi">其他</label></div><div class="q"><div class="q-title"><span class="q-num">18</span>一句话描述当前困境（选填）</div><textarea class="txt" data-key="诊断描述" data-type="text" placeholder="一句话说明即可；可顺手写上客人常说的话（如“下次再来”“太贵了”）"></textarea></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">19</span>您每天大概能花多少时间亲自做营销执行？<span class="req">*</span></div><label class="opt"><input type="radio" name="q19" value="不到1小时" data-key="可投入执行时间" data-type="single">不到1小时</label><label class="opt"><input type="radio" name="q19" value="1-3小时" data-key="可投入执行时间" data-type="single">1-3小时</label><label class="opt"><input type="radio" name="q19" value="3小时以上" data-key="可投入执行时间" data-type="single">3小时以上</label><label class="opt"><input type="radio" name="q19" value="有专人负责不用我管" data-key="可投入执行时间" data-type="single">有专人负责不用我管</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">20</span>如果方案里需要顾客先充值或先付定金，您能接受吗？<span class="req">*</span></div><label class="opt"><input type="radio" name="q20" value="可以接受，只要方案合理" data-key="是否接受预付金" data-type="single">可以接受，只要方案合理</label><label class="opt"><input type="radio" name="q20" value="可以接受，但必须写清退还规则" data-key="是否接受预付金" data-type="single">可以接受，但必须写清退还规则</label><label class="opt"><input type="radio" name="q20" value="不接受，担心纠纷和退款" data-key="是否接受预付金" data-type="single">不接受，担心纠纷和退款</label><label class="opt"><input type="radio" name="q20" value="有行业监管限制（需备案/不允许）" data-key="是否接受预付金" data-type="single">有行业监管限制（需备案/不允许）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">21</span>如果前期要投入成本，您能等多久回本？<span class="req">*</span></div><label class="opt"><input type="radio" name="q21" value="1个月内必须见效" data-key="回本容忍周期" data-type="single">1个月内必须见效</label><label class="opt"><input type="radio" name="q21" value="1-3个月可以接受" data-key="回本容忍周期" data-type="single">1-3个月可以接受</label><label class="opt"><input type="radio" name="q21" value="3-6个月可以接受" data-key="回本容忍周期" data-type="single">3-6个月可以接受</label><label class="opt"><input type="radio" name="q21" value="半年以上也能等" data-key="回本容忍周期" data-type="single">半年以上也能等</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">22</span>是否授权我们使用贵店填写的经营数据来定制并持续优化方案？<span class="req">*</span></div><label class="opt"><input type="radio" name="q22" value="授权使用" data-key="数据授权" data-type="single">授权使用</label><label class="opt"><input type="radio" name="q22" value="仅本次定制、不留存" data-key="数据授权" data-type="single">仅本次定制、不留存</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">23</span>是否同意作为案例进入我们的策略库与方法沉淀？<span class="req">*</span></div><label class="opt"><input type="radio" name="q23" value="同意匿名" data-key="案例授权" data-type="single">同意匿名</label><label class="opt"><input type="radio" name="q23" value="同意具名" data-key="案例授权" data-type="single">同意具名</label><label class="opt"><input type="radio" name="q23" value="暂不同意" data-key="案例授权" data-type="single">暂不同意</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">24</span>是否愿意在 2–4 周后配合一次简短回访？<span class="req">*</span></div><label class="opt"><input type="radio" name="q24" value="愿意" data-key="回访授权" data-type="single">愿意</label><label class="opt"><input type="radio" name="q24" value="看情况" data-key="回访授权" data-type="single">看情况</label><label class="opt"><input type="radio" name="q24" value="不愿意" data-key="回访授权" data-type="single">不愿意</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">25</span>你的微信号或手机号（用于接收本次策略方案）<span class="req">*</span></div><input type="text" class="txt" data-key="回访联系方式" data-type="text" placeholder="请填写微信号或11位手机号"></div></form>
-  <button class="btn" id="submit" type="button">提交，领取本月门店策略方案</button>
+  <div class="brief-card"><b style="color:#2b6cb0">两种拿建议的方式，按需选择：</b><div class="brief-row"><div class="brief-col"><b style="color:#276749">① 免费版（0 元）</b>填完提交后当场生成《门店基础简评》（数据里的异常信号 + 本月避坑提醒），加微信可再领文字简版。<br><span style="color:#718096">不含具体活动方案、话术和算账表。</span></div><div class="brief-col"><b style="color:#b7791f">② 深度定制版（198 元/次）</b>针对您店情况定制一套本月执行策略（活动机制 + 话术 + 算账 + 排期）。<br><span style="color:#718096">确认需求后再付费，微信约定交付时间，不自动续费。</span></div></div></div>
+  <form id="form"><div class="q" data-required="1"><div class="q-title"><span class="q-num">1</span>门店/公司名称<span class="req">*</span></div><input type="text" class="txt" data-key="门店名称" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">2</span>所在城市<span class="req">*</span></div><input type="text" class="txt" data-key="所在城市" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">3</span>娱乐类型<span class="req">*</span></div><label class="opt"><input type="checkbox" name="q3" value="KTV/练歌房" data-key="门店类型" data-type="multi">KTV/练歌房</label><label class="opt"><input type="checkbox" name="q3" value="桌游/剧本杀" data-key="门店类型" data-type="multi">桌游/剧本杀</label><label class="opt"><input type="checkbox" name="q3" value="密室逃脱" data-key="门店类型" data-type="multi">密室逃脱</label><label class="opt"><input type="checkbox" name="q3" value="影院/私人影院" data-key="门店类型" data-type="multi">影院/私人影院</label><label class="opt"><input type="checkbox" name="q3" value="电玩/VR" data-key="门店类型" data-type="multi">电玩/VR</label><label class="opt"><input type="checkbox" name="q3" value="酒吧/清吧" data-key="门店类型" data-type="multi">酒吧/清吧</label><label class="opt"><input type="checkbox" name="q3" value="轰趴/团建" data-key="门店类型" data-type="multi">轰趴/团建</label><label class="opt"><input type="checkbox" name="q3" value="运动场馆（篮球/羽毛球/网球）" data-key="门店类型" data-type="multi">运动场馆（篮球/羽毛球/网球）</label><label class="opt"><input type="checkbox" name="q3" value="其他" data-key="门店类型" data-type="multi">其他</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">4</span>您觉得店目前处于哪个阶段？<span class="req">*</span></div><label class="opt"><input type="radio" name="q4" value="刚起步还在摸索" data-key="经营阶段" data-type="single">刚起步还在摸索</label><label class="opt"><input type="radio" name="q4" value="在增长但还不够快" data-key="经营阶段" data-type="single">在增长但还不够快</label><label class="opt"><input type="radio" name="q4" value="遇到瓶颈增长慢了" data-key="经营阶段" data-type="single">遇到瓶颈增长慢了</label><label class="opt"><input type="radio" name="q4" value="最近在下滑比较焦虑" data-key="经营阶段" data-type="single">最近在下滑比较焦虑</label><label class="opt"><input type="radio" name="q4" value="已经比较稳定了" data-key="经营阶段" data-type="single">已经比较稳定了</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">5</span>团队规模<span class="req">*</span></div><label class="opt"><input type="radio" name="q5" value="1-5人" data-key="团队规模" data-type="single">1-5人</label><label class="opt"><input type="radio" name="q5" value="6-20人" data-key="团队规模" data-type="single">6-20人</label><label class="opt"><input type="radio" name="q5" value="20-50人" data-key="团队规模" data-type="single">20-50人</label><label class="opt"><input type="radio" name="q5" value="50人以上" data-key="团队规模" data-type="single">50人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">6</span>月均营业额<span class="req">*</span></div><label class="opt"><input type="radio" name="q6" value="&lt;5万" data-key="月均营业额" data-type="single">&lt;5万</label><label class="opt"><input type="radio" name="q6" value="5-20万" data-key="月均营业额" data-type="single">5-20万</label><label class="opt"><input type="radio" name="q6" value="20-50万" data-key="月均营业额" data-type="single">20-50万</label><label class="opt"><input type="radio" name="q6" value="50万以上" data-key="月均营业额" data-type="single">50万以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">7</span>核心产品/服务的直接成本（食材/进货/耗材）大概占售价几成？<span class="req">*</span></div><label class="opt"><input type="radio" name="q7" value="30%以下" data-key="成本占比" data-type="single">30%以下</label><label class="opt"><input type="radio" name="q7" value="30-50%" data-key="成本占比" data-type="single">30-50%</label><label class="opt"><input type="radio" name="q7" value="50%以上" data-key="成本占比" data-type="single">50%以上</label><label class="opt"><input type="radio" name="q7" value="不清楚" data-key="成本占比" data-type="single">不清楚</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">8</span>日均到店人数<span class="req">*</span></div><label class="opt"><input type="radio" name="q8" value="30人以下" data-key="日均到店" data-type="single">30人以下</label><label class="opt"><input type="radio" name="q8" value="30-100人" data-key="日均到店" data-type="single">30-100人</label><label class="opt"><input type="radio" name="q8" value="100-300人" data-key="日均到店" data-type="single">100-300人</label><label class="opt"><input type="radio" name="q8" value="300人以上" data-key="日均到店" data-type="single">300人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">9</span>到店的客人里，大概有多少消费了？<span class="req">*</span></div><label class="opt"><input type="radio" name="q9" value="10%以下" data-key="到店转化率" data-type="single">不到一成（10%以下）</label><label class="opt"><input type="radio" name="q9" value="10%-20%" data-key="到店转化率" data-type="single">一两成（10%-20%）</label><label class="opt"><input type="radio" name="q9" value="20%-30%" data-key="到店转化率" data-type="single">两三成（20%-30%）</label><label class="opt"><input type="radio" name="q9" value="30%-50%" data-key="到店转化率" data-type="single">三四成（30%-50%）</label><label class="opt"><input type="radio" name="q9" value="50%以上" data-key="到店转化率" data-type="single">一半以上（50%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">10</span>客人平均每人消费多少？<span class="req">*</span></div><label class="opt"><input type="radio" name="q10" value="30元以下" data-key="客单价" data-type="single">30元以下</label><label class="opt"><input type="radio" name="q10" value="30-50元" data-key="客单价" data-type="single">30-50元</label><label class="opt"><input type="radio" name="q10" value="50-100元" data-key="客单价" data-type="single">50-100元</label><label class="opt"><input type="radio" name="q10" value="100-200元" data-key="客单价" data-type="single">100-200元</label><label class="opt"><input type="radio" name="q10" value="200元以上" data-key="客单价" data-type="single">200元以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">11</span>您店最拿手/最想主推的产品或服务是什么？大概多少钱？和同行比最大的不同是什么？<span class="req">*</span></div><input type="text" class="txt" data-key="主力产品" data-type="text" placeholder="请填写"></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">12</span>上个月来过的客人，这个月又来了的大概占几成？<span class="req">*</span></div><label class="opt"><input type="radio" name="q12" value="5%以下" data-key="复购率" data-type="single">几乎没有（5%以下）</label><label class="opt"><input type="radio" name="q12" value="5%-15%" data-key="复购率" data-type="single">较低（5%-15%）</label><label class="opt"><input type="radio" name="q12" value="15%-30%" data-key="复购率" data-type="single">一般（15%-30%）</label><label class="opt"><input type="radio" name="q12" value="30%-50%" data-key="复购率" data-type="single">较高（30%-50%）</label><label class="opt"><input type="radio" name="q12" value="50%以上" data-key="复购率" data-type="single">很好（50%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">13</span>上个月成交的客人里，大概有多少介绍了新客人来？<span class="req">*</span></div><label class="opt"><input type="radio" name="q13" value="5%以下" data-key="转介绍率" data-type="single">几乎没有（5%以下）</label><label class="opt"><input type="radio" name="q13" value="5%-10%" data-key="转介绍率" data-type="single">偶尔有（5%-10%）</label><label class="opt"><input type="radio" name="q13" value="10%-30%" data-key="转介绍率" data-type="single">比较常见（10%-30%）</label><label class="opt"><input type="radio" name="q13" value="30%以上" data-key="转介绍率" data-type="single">口碑很强（30%以上）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">14</span>现有会员/老客户数（微信里能联系上的老客也算）<span class="req">*</span></div><label class="opt"><input type="radio" name="q14" value="没有" data-key="会员基数" data-type="single">没有</label><label class="opt"><input type="radio" name="q14" value="500人以下" data-key="会员基数" data-type="single">500人以下</label><label class="opt"><input type="radio" name="q14" value="500-2000人" data-key="会员基数" data-type="single">500-2000人</label><label class="opt"><input type="radio" name="q14" value="2000人以上" data-key="会员基数" data-type="single">2000人以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">15</span>主要获客渠道<span class="req">*</span></div><label class="opt"><input type="checkbox" name="q15" value="大众点评/美团" data-key="主要获客渠道" data-type="multi">美团/大众点评</label><label class="opt"><input type="checkbox" name="q15" value="抖音/小红书" data-key="主要获客渠道" data-type="multi">抖音/小红书</label><label class="opt"><input type="checkbox" name="q15" value="朋友圈/社群" data-key="主要获客渠道" data-type="multi">朋友圈/社群</label><label class="opt"><input type="checkbox" name="q15" value="老客介绍" data-key="主要获客渠道" data-type="multi">老客介绍</label><label class="opt"><input type="checkbox" name="q15" value="团建/企业合作" data-key="主要获客渠道" data-type="multi">团建/企业合作</label><label class="opt"><input type="checkbox" name="q15" value="学校/商圈引流" data-key="主要获客渠道" data-type="multi">学校/商圈引流</label><label class="opt"><input type="checkbox" name="q15" value="电话/地推" data-key="主要获客渠道" data-type="multi">电话/地推</label><label class="opt"><input type="checkbox" name="q15" value="其他" data-key="主要获客渠道" data-type="multi">其他</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">16</span>月营销预算<span class="req">*</span></div><label class="opt"><input type="radio" name="q16" value="基本没花" data-key="营销预算" data-type="single">基本没花</label><label class="opt"><input type="radio" name="q16" value="3000以下" data-key="营销预算" data-type="single">3000以下</label><label class="opt"><input type="radio" name="q16" value="3000-10000" data-key="营销预算" data-type="single">3000-10000</label><label class="opt"><input type="radio" name="q16" value="10000-30000" data-key="营销预算" data-type="single">10000-30000</label><label class="opt"><input type="radio" name="q16" value="30000以上" data-key="营销预算" data-type="single">30000以上</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">17</span>最想解决的问题 <span style="color:#9ca3af;font-weight:400;font-size:12px">(最多选 2 项)</span><span class="req">*</span></div><label class="opt"><input type="checkbox" name="q17" value="工作日上座率低" data-key="核心痛点" data-type="multi">工作日上座率低</label><label class="opt"><input type="checkbox" name="q17" value="新客获客难/成本高" data-key="核心痛点" data-type="multi">新客获客难/成本高</label><label class="opt"><input type="checkbox" name="q17" value="客单价低/附加消费少" data-key="核心痛点" data-type="multi">客单价低/附加消费少</label><label class="opt"><input type="checkbox" name="q17" value="复购率低/老客不来" data-key="核心痛点" data-type="multi">复购率低/老客不来</label><label class="opt"><input type="checkbox" name="q17" value="团建/包场订单少" data-key="核心痛点" data-type="multi">团建/包场订单少</label><label class="opt"><input type="checkbox" name="q17" value="品牌认知弱/同质化" data-key="核心痛点" data-type="multi">品牌认知弱/同质化</label><label class="opt"><input type="checkbox" name="q17" value="团队效率低（员工不好管/流动大）" data-key="核心痛点" data-type="multi">团队效率低（员工不好管/流动大）</label><label class="opt"><input type="checkbox" name="q17" value="客户体验差（差评多/投诉多）" data-key="核心痛点" data-type="multi">客户体验差（差评多/投诉多）</label><label class="opt"><input type="checkbox" name="q17" value="数据缺失（不知道问题出在哪）" data-key="核心痛点" data-type="multi">数据缺失（不知道问题出在哪）</label><label class="opt"><input type="checkbox" name="q17" value="其他" data-key="核心痛点" data-type="multi">其他</label></div><div class="q"><div class="q-title"><span class="q-num">18</span>一句话描述当前困境（选填）</div><textarea class="txt" data-key="诊断描述" data-type="text" placeholder="一句话说明即可；可顺手写上客人常说的话（如“下次再来”“太贵了”）"></textarea></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">19</span>您每周大概能抽出多少时间盯这件事？<span class="req">*</span></div><label class="opt"><input type="radio" name="q19" value="不到1小时" data-key="可投入执行时间" data-type="single">不到1小时</label><label class="opt"><input type="radio" name="q19" value="1-3小时" data-key="可投入执行时间" data-type="single">1-3小时</label><label class="opt"><input type="radio" name="q19" value="3小时以上" data-key="可投入执行时间" data-type="single">3小时以上</label><label class="opt"><input type="radio" name="q19" value="有专人负责不用我管" data-key="可投入执行时间" data-type="single">有专人负责不用我管</label><label class="opt"><input type="radio" name="q19" value="看情况，听建议" data-key="可投入执行时间" data-type="single">看情况，听建议</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">20</span>如果方案里需要顾客先充值或先付定金，您能接受吗？<span class="req">*</span></div><label class="opt"><input type="radio" name="q20" value="可以接受，只要方案合理" data-key="是否接受预付金" data-type="single">可以接受，只要方案合理</label><label class="opt"><input type="radio" name="q20" value="可以接受，但必须写清退还规则" data-key="是否接受预付金" data-type="single">可以接受，但必须写清退还规则</label><label class="opt"><input type="radio" name="q20" value="不接受，担心纠纷和退款" data-key="是否接受预付金" data-type="single">不接受，担心纠纷和退款</label><label class="opt"><input type="radio" name="q20" value="有行业监管限制（需备案/不允许）" data-key="是否接受预付金" data-type="single">有行业监管限制（需备案/不允许）</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">21</span>如果前期要投入成本，您能等多久回本？<span class="req">*</span></div><label class="opt"><input type="radio" name="q21" value="1个月内必须见效" data-key="回本容忍周期" data-type="single">1个月内必须见效</label><label class="opt"><input type="radio" name="q21" value="1-3个月可以接受" data-key="回本容忍周期" data-type="single">1-3个月可以接受</label><label class="opt"><input type="radio" name="q21" value="3-6个月可以接受" data-key="回本容忍周期" data-type="single">3-6个月可以接受</label><label class="opt"><input type="radio" name="q21" value="半年以上也能等" data-key="回本容忍周期" data-type="single">半年以上也能等</label><label class="opt"><input type="radio" name="q21" value="看情况，听建议" data-key="回本容忍周期" data-type="single">看情况，听建议</label></div><div class="q" data-required="1"><div class="q-title"><span class="q-num">22</span>你的微信号或手机号（用于接收简评与方案沟通）<span class="req">*</span></div><input type="text" class="txt" data-key="回访联系方式" data-type="text" placeholder="请填写能搜到的微信号或11位手机号"></div></form>
+  <button class="btn" id="submit" type="button">提交并免费查看门店基础简评</button>
   <div class="status" id="status"></div>
-  <div class="footer">数据仅用于为您定制门店营销方案 · 提交即表示同意上述用途</div>
+  <div class="footer">您填写的信息将用于生成门店建议及后续方案沟通，妥善保存于门店服务档案（如需删除可微信联系我们）。</div>
 </div>
 <script>
 const INDUSTRY = "休闲娱乐";
@@ -49,10 +53,30 @@ const ENDPOINT = 'https://tiangben-submit-klrctciqhs.cn-hangzhou.fcapp.run';
 const FORM = document.getElementById('form');
 const BTN = document.getElementById('submit');
 const STATUS = document.getElementById('status');
+const STORAGE_KEY = 'tb_form_draft_v3_' + INDUSTRY;
+
+// 本次填写会话固定编号：生成一次，重试不变，避免超时重填导致“一客多号”
+function makeSubmitId() {
+  var d = new Date();
+  return 'TB-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+}
+var SUBMIT_ID = makeSubmitId();
 
 function showErr(msg) {
   STATUS.className = 'status err';
-  STATUS.textContent = msg;
+  STATUS.innerHTML = '';
+  var p = document.createElement('div');
+  p.textContent = msg;
+  STATUS.appendChild(p);
+  // 异常/失败时也提供一键复制编号，方便客户微信核对
+  var cbtn = document.createElement('button');
+  cbtn.type = 'button';
+  cbtn.style.cssText = 'margin-top:8px;padding:6px 12px;font-size:12px;border:1px solid #e53e3e;background:#fff;color:#c53030;border-radius:6px;cursor:pointer';
+  cbtn.textContent = '复制本次编号 ' + SUBMIT_ID;
+  cbtn.addEventListener('click', function() {
+    copyText(SUBMIT_ID, cbtn, '编号已复制');
+  });
+  STATUS.appendChild(cbtn);
 }
 
 function copyText(text, btnEl, okText) {
@@ -78,14 +102,106 @@ function fallbackCopy(text, cb) {
   cb();
 }
 
-// 核心痛点最多选 2 项：即时限制
-(function bindMaxTwo() {
+function getUrlParam(name) {
+  try {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search || '');
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  } catch (e) { return ''; }
+}
+
+// 通用页“其他”行业联动显示
+function syncOtherIndustryBox() {
+  var wrap = document.getElementById('other-ind-wrap');
+  if (!wrap) return;
+  var radios = FORM.querySelectorAll('input');
+  var sel = '';
+  for (var i = 0; i < radios.length; i++) {
+    if (radios[i].dataset.key === '行业' && radios[i].checked) { sel = radios[i].value; break; }
+  }
+  wrap.style.display = (sel === '其他') ? 'block' : 'none';
+}
+
+// 本地草稿缓存：输入/勾选时自动保存，刷新或切微信不丢
+function saveDraft() {
+  try {
+    if (!window.localStorage) return;
+    var draft = {};
+    var qs = FORM.querySelectorAll('.q');
+    for (var i = 0; i < qs.length; i++) {
+      var ins = qs[i].querySelectorAll('input');
+      var tas = qs[i].querySelectorAll('textarea');
+      var all = [];
+      for (var j = 0; j < ins.length; j++) all.push(ins[j]);
+      for (var k = 0; k < tas.length; k++) all.push(tas[k]);
+      if (!all.length) continue;
+      var key = all[0].dataset.key;
+      if (all[0].type === 'radio') {
+        for (var a = 0; a < all.length; a++) if (all[a].checked) draft[key] = [all[a].value];
+      } else if (all[0].type === 'checkbox') {
+        var arr = [];
+        for (var b = 0; b < all.length; b++) if (all[b].checked) arr.push(all[b].value);
+        if (arr.length) draft[key] = arr;
+      } else {
+        if (all[0].value.trim()) draft[key] = all[0].value;
+      }
+    }
+    var otherInp = document.getElementById('other-ind-input');
+    if (otherInp && otherInp.value.trim()) draft['__other_industry'] = otherInp.value;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+  } catch (e) {}
+}
+
+function restoreDraft() {
+  var draft = null;
+  try {
+    if (window.localStorage) {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) draft = JSON.parse(raw);
+    }
+  } catch (e) {}
+  var urlLeak = getUrlParam('leak');
+  if (draft) {
+    var qs = FORM.querySelectorAll('.q');
+    for (var i = 0; i < qs.length; i++) {
+      var ins = qs[i].querySelectorAll('input');
+      var tas = qs[i].querySelectorAll('textarea');
+      var all = [];
+      for (var j = 0; j < ins.length; j++) all.push(ins[j]);
+      for (var k = 0; k < tas.length; k++) all.push(tas[k]);
+      if (!all.length) continue;
+      var key = all[0].dataset.key, val = draft[key];
+      if (val === undefined) continue;
+      if (all[0].type === 'radio' || all[0].type === 'checkbox') {
+        for (var a = 0; a < all.length; a++) all[a].checked = val.indexOf(all[a].value) >= 0;
+      } else {
+        all[0].value = String(val);
+      }
+    }
+    var oi = document.getElementById('other-ind-input');
+    if (oi && draft['__other_industry']) oi.value = draft['__other_industry'];
+  }
+  if (urlLeak) {
+    var qlist = FORM.querySelectorAll('.q');
+    for (var m = 0; m < qlist.length; m++) {
+      var tin = qlist[m].querySelectorAll('textarea')[0] || (qlist[m].querySelectorAll('input')[0]);
+      if (tin && tin.dataset.key === '诊断描述') {
+        var prefix = '【漏点测试参考：' + urlLeak.slice(0, 80) + '】 ';
+        if (tin.value.indexOf('【漏点测试参考：') !== 0) tin.value = prefix + tin.value;
+      }
+    }
+  }
+  syncOtherIndustryBox();
+}
+
+// 核心痛点最多选 2 项 + 草稿保存事件绑定
+(function bindEvents() {
   var boxes = [];
   var qBlocks = FORM.querySelectorAll('.q');
   for (var i = 0; i < qBlocks.length; i++) {
     var inputs = qBlocks[i].querySelectorAll('input');
     for (var j = 0; j < inputs.length; j++) {
       if (inputs[j].dataset.key === '核心痛点' && inputs[j].type === 'checkbox') boxes.push(inputs[j]);
+      if (inputs[j].dataset.key === '行业') inputs[j].addEventListener('change', syncOtherIndustryBox);
     }
   }
   boxes.forEach(function(el) {
@@ -100,7 +216,43 @@ function fallbackCopy(text, cb) {
       }
     });
   });
+  if (FORM.addEventListener) {
+    FORM.addEventListener('input', saveDraft);
+    FORM.addEventListener('change', saveDraft);
+  }
+  restoreDraft();
 })();
+
+// 免费基础简评：纯前端按客户填报的真实选项生成（不调用后端、不当场承诺人工）
+function buildFreeSummary(data) {
+  var points = [];
+  var first = function(v) { return Array.isArray(v) && v.length ? v[0] : ''; };
+  var conv = first(data['到店转化率']), rep = first(data['复购率'] || data['续卡率']), cost = first(data['成本占比']), mem = first(data['会员基数']);
+  var pains = data['核心痛点'] || [];
+  var painText = pains.join('、');
+  var wantTraffic = painText.indexOf('新客') >= 0 || painText.indexOf('客流') >= 0 || painText.indexOf('订单') >= 0;
+
+  if (conv === '10%以下' || conv === '10%-20%') {
+    if (wantTraffic) points.push('您的主要困扰偏向“缺客流”，但填报的到店成交率仅「' + conv + '」：客人来了留不住时直接花钱买流量容易打水漂，建议先查进店后的接待与成交环节。');
+    else points.push('到店成交率「' + conv + '」偏低，说明进店客流没有被充分转化，本月值得优先梳理接待流程与成交理由。');
+  }
+  if (rep === '5%以下' || rep === '5%-15%') {
+    points.push('复购/续卡率填报为「' + rep + '」，客户消费一次后流失较多：在花钱拉新之外，建议优先设计一个让老顾客“再来一次的具体理由”（不依赖大额充值也能做）。');
+  }
+  if (cost === '50%以上') {
+    points.push('您填的直接成本占比「' + cost + '」，利润空间偏紧：做活动时不宜盲目降价或叠加高成本赠品，务必先算清每笔订单扣除直接成本后还剩多少。');
+  } else if (cost === '不清楚') {
+    points.push('成本占比选了「不清楚」：这是算账的地基——建议先算出一款主力产品每份的食材/进货直接成本，否则任何活动投入产出都算不准。');
+  }
+  if ((mem === '没有' || mem === '50人以下') && (painText.indexOf('锁客') >= 0 || painText.indexOf('会员') >= 0 || painText.indexOf('复购') >= 0)) {
+    points.push('目前可联系的老客基数较小（「' + mem + '」），锁客不能光靠唤醒老池子，更要从“每位到店新客留联系方式/加微信”开始把池子养起来。');
+  }
+  if (points.length === 0) {
+    if (wantTraffic) points.push('您的主诉偏向客流不足，而成交率「' + (conv || '未填') + '」不在最低档：下一步关键是判断该做“到店升单与转介绍”还是“精准渠道拉新”，这取决于周边客群画像与主力产品毛利。');
+    else points.push('您勾选的核心困扰是「' + (painText || '经营优化') + '」，填报的各项比例不在最低档：需要结合主力产品毛利与门店周边客群情况，才能判断先动哪个杠杆更划算。');
+  }
+  return points.slice(0, 3);
+}
 
 FORM.addEventListener('submit', function(e) { e.preventDefault(); });
 
@@ -151,12 +303,25 @@ BTN.addEventListener('click', async () => {
     }
   });
 
-  // 联系方式专项校验（长度>=5；若纯数字须为11位手机号，防止误填座机/QQ号找不到人）
+  // 通用页“其他”行业自填校验：写回 data['行业']，不新增任何后端字段
+  var otherInp = document.getElementById('other-ind-input');
+  if (otherInp) {
+    var wrap = document.getElementById('other-ind-wrap');
+    if (wrap && wrap.style.display === 'block') {
+      var ov = otherInp.value.trim();
+      if (!ov) {
+        if (!firstBad) { errMsg = '您选择了「其他」行业，请在下方框内填写具体行业名称'; }
+      } else {
+        data['行业'] = [ov];
+      }
+    }
+  }
+
   var contact = data['回访联系方式'] || '';
   if (contact && contact.length < 5) {
-    if (!firstBad) errMsg = '联系方式太短了，请填写有效的微信号（或wxid）或11位手机号。';
+    if (!firstBad) errMsg = '联系方式太短了，请填写能搜索到的微信号或 11 位手机号。';
   } else if (contact && /^\d+$/.test(contact) && contact.length !== 11) {
-    if (!firstBad) errMsg = '您填的是纯数字且不是 11 位：若是手机号请核对为 11 位；若是微信号请在前面加上字母或 wxid 完整填写。';
+    if (!firstBad) errMsg = '您填的是纯数字且不是 11 位：若是手机号请核对为 11 位；若是微信号请完整填写。';
   }
 
   if (firstBad) {
@@ -164,57 +329,84 @@ BTN.addEventListener('click', async () => {
     if (firstBad.scrollIntoView) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  if (contact && (contact.length < 5 || (/^\d+$/.test(contact) && contact.length !== 11))) {
-    showErr(errMsg);
-    return;
+  if (errMsg) { showErr(errMsg); return; }
+
+  var cleanStore = (data['门店名称'] || '').replace(/\s*\[[A-Za-z0-9-]*TB-[A-Za-z0-9-]*\]\s*$/i, '').trim();
+  data['门店名称'] = cleanStore + ' [' + SUBMIT_ID + ']';
+
+  // 通用页顶层 industry 同步为客户实际行业名（后端已实测兼容），避免群通知显示“通用”
+  var topIndustry = INDUSTRY;
+  if (INDUSTRY === '通用' && Array.isArray(data['行业']) && data['行业'][0]) {
+    topIndustry = data['行业'][0];
   }
 
-  var submitId = 'TB-' + ('0' + (new Date().getMonth() + 1)).slice(-2) + ('0' + new Date().getDate()).slice(-2) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-  // 编号附在“门店名称”末尾，确保飞书群机器人通知（播报门店名称行）直接可见；不新增键名，诊断描述保持原文干净
-  var cleanStore = (data['门店名称'] || '').replace(/\s*\[[A-Za-z0-9-]*TB-[A-Za-z0-9-]*\]\s*$/i, '').trim();
-  data['门店名称'] = cleanStore + ' [' + submitId + ']';
-
   BTN.disabled = true; BTN.textContent = '提交中...';
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = null;
+  if (ctrl) {
+    timer = setTimeout(function() { try { ctrl.abort(); } catch (_) {} }, 20000);
+  }
   try {
-    const resp = await fetch(ENDPOINT, {
+    var opts = {
       method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ industry: INDUSTRY, data: data })
-    });
+      body: JSON.stringify({ industry: topIndustry, data: data })
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    const resp = await fetch(ENDPOINT, opts);
     const result = await resp.json();
     if (result && result.ok) {
+      try { if (window.localStorage) window.localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      var freePts = buildFreeSummary(data);
+      var freeHtml = '';
+      for (var fi = 0; fi < freePts.length; fi++) freePts[fi] = freePts[fi];
+      for (var k = 0; k < freePts.length; k++) {
+        freeHtml += '<li style="margin-bottom:8px;line-height:1.65">' + freePts[k] + '</li>';
+      }
+      var msgFree = '你好，我刚提交了门店摸底问卷（行业：' + topIndustry + '，编号：' + SUBMIT_ID + '），想领免费的门店基础建议简版。';
+      var msgPaid = '你好，我刚提交了门店摸底问卷（行业：' + topIndustry + '，编号：' + SUBMIT_ID + '），想咨询 198 元的门店本月定制策略方案。';
+      var msgIdOnly = SUBMIT_ID + '（' + cleanStore + '）';
+
       FORM.style.display = 'none'; BTN.style.display = 'none';
-      var msgText = '你好，我刚提交了门店营销问卷（行业：' + INDUSTRY + '，编号：' + submitId + '），想领一份本月可直接做的门店策略方案。';
       STATUS.className = 'status ok';
       STATUS.style.textAlign = 'left';
       STATUS.innerHTML =
-        '<div style="font-size:17px;font-weight:700;margin-bottom:8px;color:#1a202c">已收到您门店的诊断信息</div>' +
-        '<div style="margin-bottom:12px">您的专属编号：<b style="font-size:16px;color:#2b6cb0">' + submitId + '</b>（已随问卷一起提交）</div>' +
-        '<div style="background:#fff;border:1px solid #c6f6d5;border-radius:10px;padding:14px;margin-bottom:12px;color:#1f2329;line-height:1.8">' +
-          '<b>下一步：加顾问微信，把方案发给您</b><br>' +
-          '1. 点击下方按钮复制微信号（llq00707）<br>' +
-          '2. 打开微信「+」→「添加朋友」粘贴添加<br>' +
-          '3. 通过后把下方这句话直接发给他：<br>' +
-          '<div style="background:#f0fff4;border-radius:6px;padding:8px;margin-top:6px;font-size:13px">' + msgText + '</div>' +
+        '<div style="font-size:17px;font-weight:700;margin-bottom:6px;color:#1a202c">已收到您门店的信息</div>' +
+        '<div style="margin-bottom:14px;font-size:14px">专属编号：<b style="font-size:15px;color:#2b6cb0">' + SUBMIT_ID + '</b>（已随门店名称存档）</div>' +
+
+        '<div style="background:#fff;border:1px solid #c6f6d5;border-radius:10px;padding:14px;margin-bottom:14px;color:#1f2329">' +
+          '<div style="font-weight:700;color:#276749;margin-bottom:8px">免费版 · 您的门店基础简评（本页即时生成）</div>' +
+          '<ul style="margin:0;padding-left:18px;font-size:13.5px">' + freeHtml + '</ul>' +
+          '<div style="font-size:12px;color:#718096;margin-top:8px;border-top:1px dashed #e2e8f0;padding-top:8px">免费版边界：以上为基于您填报数据的方向与避坑提醒，<b>不含</b>具体活动机制、执行话术与投入产出算账表。</div>' +
         '</div>' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">' +
-          '<button type="button" id="copyWxBtn" style="flex:1;min-width:130px;background:#2b6cb0;color:#fff;border:none;border-radius:8px;padding:11px 12px;font-size:14px;font-weight:600;cursor:pointer">复制微信号 llq00707</button>' +
-          '<button type="button" id="copyMsgBtn" style="flex:1;min-width:130px;background:#fff;color:#2b6cb0;border:1px solid #2b6cb0;border-radius:8px;padding:11px 12px;font-size:14px;font-weight:600;cursor:pointer">复制编号与领取话术</button>' +
-        '</div>' +
-        '<div style="font-size:13px;color:#4a5568">提交后我们会在 24 小时内（工作日）为您整理方案；主动加微信发送编号可优先安排。</div>';
-      document.getElementById('copyWxBtn').addEventListener('click', function() {
-        copyText('llq00707', this, '已复制微信号');
-      });
-      document.getElementById('copyMsgBtn').addEventListener('click', function() {
-        copyText(msgText, this, '已复制话术');
-      });
+
+        '<div style="background:#fff;border:1px solid #cbd5e0;border-radius:10px;padding:14px;color:#1f2329;line-height:1.7;font-size:13.5px">' +
+          '<div style="font-weight:700;margin-bottom:6px">下一步：加微信 llq00707（按需二选一）</div>' +
+          '<div style="margin-bottom:8px"><b>① 免费文字版简评（0 元）：</b>复制下方“免费简评话术”发给我，核对编号后为您发送整理好的文字简评（仍为基础建议，不含定制方案）。</div>' +
+          '<div style="margin-bottom:12px"><b>② 深度定制方案（198 元/次）：</b>适合需要“具体活动机制 + 投入产出算账 + 话术排期”的老板。<b>确认需求后再付费，微信约定交付时间，不自动续费</b>。</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+            '<button type="button" id="copyWxBtn" style="flex:1;min-width:45%;background:#2b6cb0;color:#fff;border:none;border-radius:8px;padding:11px 8px;font-size:13px;font-weight:600;cursor:pointer">复制微信号 llq00707</button>' +
+            '<button type="button" id="copyIdBtn" style="flex:1;min-width:45%;background:#edf2f7;color:#2d3748;border:1px solid #cbd5e0;border-radius:8px;padding:11px 8px;font-size:13px;font-weight:600;cursor:pointer">复制我的编号</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button type="button" id="copyFreeBtn" style="flex:1;min-width:45%;background:#fff;color:#276749;border:1px solid #38a169;border-radius:8px;padding:11px 8px;font-size:13px;font-weight:600;cursor:pointer">复制免费简评话术</button>' +
+            '<button type="button" id="copyPaidBtn" style="flex:1;min-width:45%;background:#fff;color:#b7791f;border:1px solid #d69e2e;border-radius:8px;padding:11px 8px;font-size:13px;font-weight:600;cursor:pointer">复制198咨询话术</button>' +
+          '</div>' +
+        '</div>';
+      document.getElementById('copyWxBtn').addEventListener('click', function() { copyText('llq00707', this, '已复制微信号'); });
+      document.getElementById('copyIdBtn').addEventListener('click', function() { copyText(msgIdOnly, this, '已复制编号'); });
+      document.getElementById('copyFreeBtn').addEventListener('click', function() { copyText(msgFree, this, '已复制免费话术'); });
+      document.getElementById('copyPaidBtn').addEventListener('click', function() { copyText(msgPaid, this, '已复制198话术'); });
       if (STATUS.scrollIntoView) STATUS.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-      showErr((result && result.msg) ? ('提交失败：' + result.msg) : '提交失败，请稍后重试');
+      showErr(((result && result.msg) ? ('提交失败：' + result.msg) : '提交失败，请稍后重试') + '（本次编号：' + SUBMIT_ID + '，重新提交编号不变）');
       BTN.disabled = false; BTN.textContent = '重新提交';
     }
   } catch (e) {
-    showErr('网络异常，请检查网络后重试（已填写的内容不会丢失）');
+    var isAbort = (e && (e.name === 'AbortError' || String(e.message || '').indexOf('abort') >= 0));
+    showErr((isAbort ? '网络超时：后台可能已收到您的提交。为避免重复，建议先加微信发编号核对，或点重新提交（编号不变）。' : '网络异常：请检查网络后重试（您填写的内容已自动保留）。') + '（编号：' + SUBMIT_ID + '）');
     BTN.disabled = false; BTN.textContent = '重新提交';
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 });
 
