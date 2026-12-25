@@ -507,9 +507,9 @@ function buildFreeSummary(data) {
       '做方案第一步不是想招式，而是先称量/核算一款主力单品的真实成本。'
     ], tipSet.price);
   } else if (cost === '50%以上') {
-    pushRule(85, '毛利红线偏紧', '直接成本占比「50%以上」，不宜再做无门槛打折', '按您填的成本占比，每 100 元收入扣掉直接成本后剩下不到 50 元（还没扣房租人工）。这种结构下直接打 8 折、7 折很容易打穿毛利。更适合您的是“不砍原价、用低成本高感知的权益组合”或把让利放到后端复购环节。', [
+    pushRule(85, '毛利红线偏紧', '直接成本占比「50%以上」，不宜再做无门槛打折', '按您填的成本占比，每 100 元收入扣掉直接成本后剩下不到 50 元（还没扣房租人工）。这种结构下盲目打折很容易打穿毛利。更适合您的是“不砍原价、用低成本高感知的权益组合”或把让利放到后端复购环节。', [
       '直接成本占「50%以上」：每收 100 元，扣掉直接成本剩不到 50 元（还没算房租人工）。',
-      '这种毛利结构下直接打 8 折、7 折，极易一打折就贴本。',
+      '这种毛利结构下不做测算地打折促销，极易压缩本就有限的毛利。',
       '更适合您的方向：不砍原价，改用低成本高感知的权益/赠品组合。'
     ], tipSet.price);
   }
@@ -611,8 +611,22 @@ function buildFreeSummary(data) {
   rules.sort(function(a, b) { return b.w - a.w; });
   var cards = rules.slice(0, 3).map(function(r) { return { tag: r.tag, title: r.title, body: r.body, points: r.points, tip: r.tip }; });
 
-  // ===== startLine 客户起点定位 + hero 利润乘法路径 =====
-  var startLine = '首次合作：先验证双方，招法按店定。';
+  // ===== 先看客户填报数据的客观点评 + 自然过渡到利润路径 =====
+  var reviewText = '';
+  if (lowConv) {
+    reviewText = '整体来看，您店目前正处于增长承压、急需找准突破口的阶段。当前最突出的矛盾是进店客流未能有效转化为订单，承接环节尚未理顺，此时若盲目投钱引流，获客成本容易越来越高。';
+  } else if (lowRep) {
+    reviewText = '整体来看，您店在吸引顾客初次下单方面有一定基础，但客户留存能力偏弱。当前生意较依赖持续拉新，老客价值未被充分激活，容易陷入“边拉新、边流失”的循环。';
+  } else if (cost === '50%以上') {
+    reviewText = '整体来看，您店具备一定的客源承接基础，但偏高的直接成本压缩了盈利空间。现阶段提升盈利质量比单纯追求规模更关键，需要先把毛利结构理顺再图扩张。';
+  } else if (highConv || (rep === '30%-50%' || rep === '50%以上')) {
+    reviewText = '整体来看，您店的客源承接与老客基础较为扎实，产品和服务已具备一定市场认可度。当前实现进一步增长的关键不在于推倒重来，而在于找准制约规模放大的核心杠杆。';
+  } else {
+    reviewText = '整体来看，您店已具备基本的经营运转基础，但各环节动作尚未形成稳定的增长合力。现阶段比盲目追加投入更重要的，是理清各项改进的发力先后与主次。';
+  }
+  var reviewBridge = '要把门店利润一步步做大，各项动作的推进顺序很有讲究：';
+
+  // ===== hero 利润乘法路径 =====
   var hero = {
     title: '先成交率 → 再终身价值 → 后引爆客流',
     lines: [
@@ -621,48 +635,58 @@ function buildFreeSummary(data) {
     ]
   };
 
-  // ===== 两笔硬算的底线账（数字与公式保持与已复核版完全一致，短行排版） =====
+  // ===== 两笔基于客户填报数据的硬账（不提打8折，全部用客户自己的客单价与成本测算） =====
   var calcs = [];
   var costRange = null;
-  if (cost === '30-50%') costRange = { text: '50～70 元' };
-  if (cost === '30%以下') costRange = { text: '超过 70 元' };
-  if (cost === '50%以上') costRange = { text: '不到 50 元' };
+  var costKeepLow = null, costKeepHigh = null;
+  if (cost === '30-50%') { costRange = { text: '50～70 元' }; costKeepLow = 0.50; costKeepHigh = 0.70; }
+  if (cost === '30%以下') { costRange = { text: '超过 70 元' }; costKeepLow = 0.70; costKeepHigh = 1; }
+  if (cost === '50%以上') { costRange = { text: '不到 50 元' }; costKeepLow = 0; costKeepHigh = 0.50; }
 
+  var pr = parseYuanRange(price);
+  var loM = null, hiM = null;
+  var costAdvice = '';
   if (costRange) {
-    var pr = parseYuanRange(price);
-    var costLine = '<b>底线账 ① · 让利红线</b><br>每 100 元剩 <b>' + costRange.text + '</b>（成本 ' + cost + '）';
-    if (pr && pr.kind === 'closed') {
-      var lo = pr.min * (1 - (cost === '30-50%' ? 0.50 : 0.30));
-      var hi = pr.max * (1 - (cost === '30-50%' ? 0.30 : 0));
+    var costLine = '<b>毛利账 ① · 单笔毛利底数</b><br>每 100 元剩 <b>' + costRange.text + '</b>（成本 ' + cost + '）';
+    if (pr) {
+      var pLo = pr.min || pr.max;
       if (cost === '30-50%') {
-        costLine += '<br>客单毛利约 <b>' + fmtNum(lo) + '～' + fmtNum(hi) + ' 元</b>（未扣房租人工）。';
+        loM = pLo * costKeepLow; hiM = (pr.max || pr.min) * costKeepHigh;
+        if (loM > hiM) { var tmp = loM; loM = hiM; hiM = tmp; }
+        costLine += '<br>按您填的客单区间折算，单笔毛利约 <b>' + fmtNum(loM) + '～' + fmtNum(hiM) + ' 元</b>（未扣房租人工）。';
       } else if (cost === '30%以下') {
-        costLine += '<br>客单毛利<b>超 ' + fmtNum(pr.min * 0.70) + ' 元</b>（按下限算）。';
+        loM = pLo * 0.70;
+        costLine += '<br>按客单下限保守折算，单笔毛利<b>超 ' + fmtNum(loM) + ' 元</b>（未扣房租人工）。';
       } else if (cost === '50%以上') {
-        costLine += '<br>客单毛利最高<b>不超 ' + fmtNum(pr.max * 0.50) + ' 元</b>。';
+        hiM = (pr.max || pr.min) * 0.50;
+        costLine += '<br>按客单区间上限折算，单笔毛利最高<b>不超 ' + fmtNum(hiM) + ' 元</b>。';
       }
     } else {
-      costLine += '<br>（尚未扣房租人工与平台扣点）';
+      costLine += '<br>（未扣房租人工等固定开支）';
     }
-    // 反直觉硬算账：打 8 折吃掉的毛利比例（每 100 元原价、直接成本不变：缩水 = 20 / (100 - C)）
-    if (cost === '30-50%') {
-      var shLow = (20 / (100 - 30) * 100).toFixed(1); // 28.6
-      var shHigh = (20 / (100 - 50) * 100).toFixed(0); // 40
-      costLine += '<br><span style="color:#b7791f;font-weight:700">打 8 折毛利缩水 ' + shLow + '%～' + shHigh + '%！</span>';
-    } else if (cost === '50%以上') {
-      costLine += '<br><span style="color:#b7791f;font-weight:700">打 8 折毛利缩水超 40%！</span>';
-    }
-    calcs.push(costLine);
+    if (cost === '30-50%') costAdvice = '<br><span style="color:#b7791f;font-weight:700">这笔底数决定让利上限，做活动前须先算保本线。</span>';
+    if (cost === '30%以下') costAdvice = '<br><span style="color:#b7791f;font-weight:700">毛利空间较足，宜多用赠品价值替代直接降价。</span>';
+    if (cost === '50%以上') costAdvice = '<br><span style="color:#b7791f;font-weight:700">成本占比偏高，须严控赠送成本与折扣力度。</span>';
+    calcs.push(costLine + costAdvice);
   } else {
-    calcs.push('<b>底线账 ① · 先补直接成本口径</b><br>您选择了成本「不清楚」，先拿一款卖得最好的单品算清材料/进货成本，这是画让利红线的前提。');
+    calcs.push('<b>毛利账 ① · 先核准成本口径</b><br>您选择了成本「不清楚」，先拿一款卖得最好的单品算清材料/进货成本，这是画定让利红线和做活动的前提。');
   }
 
-  var rr = parseYuanRange(rev);
-  if (rr && rr.min && rr.min >= 10000) {
-    var baseRev = rr.min;
-    var v5 = baseRev * 0.05, v10 = baseRev * 0.10;
-    var wanText = (baseRev % 10000 === 0) ? (baseRev / 10000) + ' 万' : fmtNum(baseRev) + ' 元';
-    calcs.push('<b>杠杆账 ② · 弹性空间</b><br>按月营业额下限（' + wanText + '）算，改善 5%～10% 弹性约 <b>' + fmtNum(v5) + '～' + fmtNum(v10) + ' 元</b>（比例演算，非承诺）。');
+  // 第2笔：按客单高低匹配合理月度增量（低客单每月多30单≈每天多1单；高客单>=300元每月多5单），绝不夸大
+  var unitLabel = (indName === '酒店民宿') ? '间夜客房' : '位顾客';
+  var addCnt = (pr && pr.min >= 300) ? 5 : 30;
+  var addDesc = (addCnt === 30) ? ('每月多成交 <b>' + addCnt + ' 单</b>（约每天多 1 单）') : ('每月多成交 <b>' + addCnt + ' 单</b>');
+  if (indName === '酒店民宿') addDesc = '每月多售出 <b>' + addCnt + ' 间夜</b>客房';
+
+  if (cost === '30-50%' && loM !== null && hiM !== null) {
+    calcs.push('<b>成交账 ② · 成交弹性空间</b><br>' + addDesc + '，按上述单笔毛利区间折算，<br>每月毛利约多出 <b>' + fmtNum(addCnt * loM) + '～' + fmtNum(addCnt * hiM) + ' 元</b>（测算示意，非承诺）。');
+  } else if (cost === '30%以下' && loM !== null) {
+    calcs.push('<b>成交账 ② · 成交弹性空间</b><br>' + addDesc + '，按保守单笔毛利下限折算，<br>每月毛利约多出 <b>' + fmtNum(addCnt * loM) + ' 元以上</b>（测算示意，非承诺）。');
+  } else if (cost === '50%以上' && pr) {
+    var pLo2 = pr.min || pr.max, pHi2 = pr.max || pr.min;
+    calcs.push('<b>成交账 ② · 成本与单量弹性</b><br>若直接成本占比压降 <b>10 个百分点</b>，按您客单区间每单可多留约 <b>' + fmtNum(pLo2 * 0.1) + '～' + fmtNum(pHi2 * 0.1) + ' 元</b>毛利；先把单均毛利做厚，再冲量更划算。');
+  } else {
+    calcs.push('<b>成交账 ② · 成交弹性空间</b><br>待核准客单价与直接成本后，再按“每月多成交几单”测算精确利润增量；先算准底数、再小步测试，比凭感觉投入更稳。');
   }
 
   // ===== plan 三步药方（13 行业专属超短药方） =====
@@ -701,19 +725,19 @@ function buildFreeSummary(data) {
 
   var order = '<b>本月建议先后顺序</b><br>① ' + (firstIdx === 0 ? '先算成本红线、补成交承接' : '先核准单笔成本红线') + '<br>② ' + (firstIdx === 1 ? '激活老客复购与转介绍' : '设计顺手加购与复购提醒') + '<br>③ 数据验证有效后，再放大新客引流';
 
-  // ===== 198 钩子（给药方 vs 协助配药，言简意赅） =====
+  // ===== 198 钩子（筛选长期伙伴、共同做大做强；强调专业指导价值） =====
   var hook = {
-    title: '首次合作：互相验证，有人帮纠偏',
-    sub: '198 元/次：',
+    title: '首次合作：筛选长期伙伴，共同做大做强',
+    sub: '198 元/次 · 首次双向验证',
     items: [
-      { h: '① 互相验证', b: '您验我们赚钱本事，我们验您执行力。' },
-      { h: '② 招法按店定', b: '按您店的数据与情况定。' },
-      { h: '③ 测试有人帮', b: '测试期遇到“没人买”等卡点，帮您给调整思路。' }
+      { h: '① 长期共赢', b: '首次合作重在双向验证，我们期待筛选有执行力、愿意长期同行的合作伙伴。' },
+      { h: '② 专业指导', b: '同样一套营销策略，有专业人士指导与一般商家自己操作，效果差别可能达 10 倍以上。' },
+      { h: '③ 策略定制', b: '结合您店的真实数据与经营情况制定营销策略，不拿通用模板糊弄人。' }
     ],
-    bidirectional: '适配再付费，不自动续费。若长期合作，按上述顺序推进并提供更多服务选项，帮您多赚钱、快赚钱。'
+    bidirectional: '若双方契合，后续按上述路径长期推进，并提供更多服务选项助力门店发展。适配再付费，不自动续费。'
   };
 
-  return { hero: hero, startLine: startLine, plan: plan, cards: cards, calcs: calcs, order: order, hook: hook };
+  return { review: { text: reviewText, bridge: reviewBridge }, hero: hero, plan: plan, cards: cards, calcs: calcs, order: order, hook: hook };
 }
 
 
@@ -842,6 +866,11 @@ BTN.addEventListener('click', async () => {
           heroLinesHtml +
         '</div>';
 
+      var reviewHtml =
+        '<div style="background:#ffffff;border:1px solid #e2e8f0;border-left:4px solid #2b6cb0;border-radius:10px;padding:11px 13px;margin-bottom:12px">' +
+          '<div style="font-size:13.5px;color:#1f2329;line-height:1.7;margin-bottom:6px">' + fsRes.review.text + '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#1e3a5f;line-height:1.6">' + fsRes.review.bridge + '</div>' +
+        '</div>';
       var planHtml = '<div style="font-size:14px;font-weight:800;color:#1e293b;margin:6px 0 8px 2px">若长期合作：按这三步推进</div>';
       for (var pk = 0; pk < fsRes.plan.length; pk++) {
         var p = fsRes.plan[pk];
@@ -865,16 +894,21 @@ BTN.addEventListener('click', async () => {
       }
 
       var plainFree = '【免费门店基础简评】' + cleanStore + '（编号：' + SUBMIT_ID + '）\n\n';
-      plainFree += '利润路径：先成交率 → 再终身价值 → 后引爆客流\n（三项杠杆各提升两三成，乘起来约2.03倍空间，非收益承诺）\n';
-      plainFree += fsRes.hook.bidirectional + '\n\n';
+      plainFree += fsRes.review.text + '\n' + fsRes.review.bridge + '\n';
+      plainFree += '长期利润路径：先成交率 → 再终身价值 → 后引爆客流\n（成交率×终身价值×客流各涨示意，乘起来约2.03倍，非收益承诺）\n\n';
       for (var pi2 = 0; pi2 < fsRes.plan.length; pi2++) {
         var pp = fsRes.plan[pi2];
         plainFree += (pi2 + 1) + '. ' + pp.step + '（' + pp.state + '）\n可选方向：' + pp.tip + '\n';
       }
-      plainFree += '\n';
+      plainFree += '（注：仅为候选方向）\n\n两笔账先算清\n';
       for (var pm = 0; pm < fsRes.calcs.length; pm++) {
         plainFree += fsRes.calcs[pm].replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '') + '\n';
       }
+      plainFree += '\n' + fsRes.hook.title + '（' + fsRes.hook.sub + '）\n';
+      for (var ph2 = 0; ph2 < fsRes.hook.items.length; ph2++) {
+        plainFree += fsRes.hook.items[ph2].h + '：' + fsRes.hook.items[ph2].b + '\n';
+      }
+      plainFree += fsRes.hook.bidirectional + '\n';
       var msgFree = plainFree;
       var msgPaid = '你好，我刚提交了门店摸底问卷（行业：' + topIndustry + '，编号：' + SUBMIT_ID + '），网页上的免费简评已经看了。想咨询 198 元的首次合作（先互相验证一下双方），也想了解后续长期合作的推进方式。';
       var msgIdOnly = SUBMIT_ID + '（' + cleanStore + '）';
@@ -889,7 +923,7 @@ BTN.addEventListener('click', async () => {
       STATUS.style.textAlign = 'left';
       STATUS.innerHTML =
         '<div style="background:#f0fff4;border:1px solid #c6f6d5;border-radius:10px;padding:10px 13px;margin-bottom:12px;font-size:13px;color:#276749">' +
-          '<b>✓ 已收到「' + cleanStore + '」信息</b>　专属编号：<b style="color:#2b6cb0">' + SUBMIT_ID + '</b>' +
+          '<div><b>✓ 已收到「' + cleanStore + '」信息</b></div><div style="margin-top:3px">专属编号：<b style="color:#2b6cb0">' + SUBMIT_ID + '</b></div>' +
         '</div>' +
 
         '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:13px 12px;margin-bottom:12px;color:#1f2329">' +
@@ -897,6 +931,7 @@ BTN.addEventListener('click', async () => {
             '<span style="font-size:17px;font-weight:800;color:#1a202c">门店基础简评</span>' +
             '<span style="background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px">免费版 · 即时生成</span>' +
           '</div>' +
+          reviewHtml +
           heroHtml +
           planHtml +
           '<div style="font-size:12px;color:#64748b;line-height:1.65;margin:2px 0 12px 2px">注：仅为候选方向</div>' +
