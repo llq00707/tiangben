@@ -32,7 +32,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
   <div class="brief-card">
     <b style="color:#2b6cb0">先了解两种建议方式（提交前看清楚）：</b>
     <div class="brief-row">
-      <div class="brief-col"><b style="color:#276749">免费版 · 0 元</b>提交后当场看《门店基础简评》（异常数据提醒+本月避坑），不含具体活动方案与算账表。</div>
+      <div class="brief-col"><b style="color:#276749">免费版 · 0 元</b>提交后当场看《门店基础简评》（交叉信号诊断 + 两笔底线账测算 + 本月优先顺序），不含完整活动打法与执行话术。</div>
       <div class="brief-col"><b style="color:#b7791f">深度定制 · 198 元/次</b>针对您店定制一套本月打法（活动机制+话术+算账+7天排期），确认需求后付费、不自动续费。</div>
     </div>
   </div>
@@ -51,18 +51,29 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
     <a class="card" href="jiudian.html"><div class="name">酒店民宿</div><div class="desc">酒店、民宿、度假酒店、青旅等</div></a>
     <a class="card" href="tongyong.html"><div class="name">其他行业</div><div class="desc">不在以上列表中，选这个</div></a>
   </div>
-  <div class="footer">您填写的信息仅用于生成门店建议及后续方案沟通</div>
+  <div class="footer" style="margin-top:14px;line-height:1.7;color:#475569">咨询师简介：我们的团队，均具有 20 年以上的专业经验，曾服务于国内头部咨询机构。我们的咨询习惯是先看真账、先排风险，不拿网上的通用模板糊弄人。</div>
+  <div class="footer" style="margin-top:6px">您填写的信息仅用于生成门店建议及后续方案沟通</div>
 </div>
 <script>
-// 若从漏钱测试页带来 ?leak=...，点击行业卡片时自动透传该参数
+// 从测试页带来的 ?code=...（组合码）或 ?leak=...（漏点参考）自动透传给所选行业分类页
 (function() {
-  var m = /[?&]leak=([^&]*)/.exec(window.location.search || '');
-  if (!m) return;
-  var leakQ = '?leak=' + m[1];
+  var search = window.location.search || '';
+  if (!search || search === '?') return;
+  var qs = search.charAt(0) === '?' ? search.slice(1) : search;
+  var keep = [];
+  var pairs = qs.split('&');
+  for (var i = 0; i < pairs.length; i++) {
+    var kv = pairs[i].split('=');
+    var key = kv[0];
+    var val = kv.slice(1).join('=');
+    if ((key === 'code' || key === 'leak') && val) keep.push(key + '=' + val);
+  }
+  if (!keep.length) return;
+  var suffix = '?' + keep.join('&');
   var links = document.querySelectorAll('a.card');
   for (var i = 0; i < links.length; i++) {
     var h = links[i].getAttribute('href');
-    if (h && h.indexOf('.html') > 0) links[i].setAttribute('href', h.split('?')[0] + leakQ);
+    if (h && h.indexOf('.html') > 0) links[i].setAttribute('href', h.split('?')[0] + suffix);
   }
 })();
 </script>
