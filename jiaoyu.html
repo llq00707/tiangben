@@ -754,7 +754,7 @@ function buildFreeSummary(data) {
   }
 
   // B. 储值冲动 × 低复购/小老客池交叉风险
-  if (wantPrepay && (lowRep || tinyPoolE)) {
+  if (wantPrepay && (lowRep || tinyPoolE) && prepay.indexOf('不接受') < 0 && prepay.indexOf('监管限制') < 0) {
     addTip(95, '储值安全排雷', '您想推储值锁客' + (shortPrepay ? '（预付态度：' + shortPrepay + '）' : '') + '，但当前复购率「' + (rep || '未填') + '」、老客池「' + (mem || '未填') + '」偏弱。预收款未消费前是欠客户的负债，宜先用小面额次卡验证回头频次，并把退还规则写清。');
   }
 
@@ -768,6 +768,11 @@ function buildFreeSummary(data) {
   // C2. 主诉缺新客但进店转化不差 → 正面接住拉新诉求，先算获客上限账
   if (wantNewCust && !lowConv) {
     addTip(86, '获客上限测算', '您最想解决的是新客，而店内转化「' + conv + '」不算差、拉来的人接得住。投流前先算保本获客上限：单个新客首单直接毛利 × 渠道预期成交率，就是您每拉一位新客最多能花的钱，拿这个数去衡量各渠道报价。');
+  }
+
+  // C3. 低复购短板正面回应（避免上面说留存弱、下面兜底说平稳）
+  if (lowRep) {
+    addTip(84, '复购唤醒抓手', '您的回头客比例在「' + rep + '」档，关键是先找准「顾客多久会需要下一次」（按消耗周期或服务周期算），在那个时间点前给一个具体的回来理由做定向提醒，比月底统一群发促销更容易把老客叫回来。');
   }
 
   // D. 营销预算与获客目标交叉 / 预算约束
@@ -799,7 +804,7 @@ function buildFreeSummary(data) {
   if (anyHas(painText, ['团队效率', '推销能力', '师资稳定', '带走客人', '带走会员', '标准化难'])) {
     addTip(72, '团队执行落地', '痛点涉及团队人员或标准化（团队规模「' + (team || '未填') + '」），方案不宜依赖个别高手临场发挥，把关键成交话术做成「一句话 + 一张提示卡」，普通员工照着就能执行。');
   }
-  if (anyHas(painText, ['客户体验差', '差评', '服务质量不稳']) || (!wantRefer && (descTxt.indexOf('退款') >= 0 || descTxt.indexOf('投诉') >= 0))) {
+  if (anyHas(painText, ['客户体验差', '差评', '服务质量不稳']) || (descTxt.indexOf('退款') >= 0 || descTxt.indexOf('投诉') >= 0 || descTxt.indexOf('退卡') >= 0 || descTxt.indexOf('差评') >= 0)) {
     addTip(71, '口碑止损优先', '您填报中反映出服务体验、差评或退款信号。先把引发不满最集中的那个环节整改到位再放大拉新，否则客人来得越快，负面口碑传得也越快。');
   }
   if (has(painText, '数据缺失') || stage === '刚起步还在摸索') {
@@ -808,7 +813,7 @@ function buildFreeSummary(data) {
 
   // 兜底（当上述交叉项均未触发时，按经营阶段给一条不空洞的测试方法建议）
   if (extraTips.length === 0) {
-    addTip(10, '小步对照测试', '您填写的' + (stage ? '经营阶段为「' + stage + '」，' : '') + '基础指标相对平稳。本月不宜凭感觉大改，建议挑 1 个主推项目做新旧两版成交主张的对照测试（同类型客人分组各试几天），用真实成交数据选优后再推开。');
+    addTip(10, '小步对照测试', '您目前' + (stage ? '经营阶段在「' + stage + '」' : '各项经营指标处于常规区间') + '，本月不宜同时铺开多项改动。建议先挑 1 个投入最小的动作做新旧两版成交主张的对照测试，连续记录一周真实成交数据，确认有效后再放大推开。');
   }
   extraTips.sort(function(a, b) { return b.w - a.w; });
   extraTips = extraTips.slice(0, 2).map(function(t) { return { tag: t.tag, text: t.text }; });
@@ -917,7 +922,7 @@ BTN.addEventListener('click', async () => {
   var consentBox = document.getElementById('consentBox');
   if (consentEl && !consentEl.checked) {
     if (consentBox) consentBox.style.border = '1.5px solid #e53e3e';
-    showErr('提交前请先阅读并勾选「信息收集与使用说明」同意框（位于提交按钮正上方）。');
+    showErr('提交前请先勾选上方同意框（「我已阅读并同意…」，就在提交按钮正上方）。');
     if (consentBox && consentBox.scrollIntoView) consentBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
